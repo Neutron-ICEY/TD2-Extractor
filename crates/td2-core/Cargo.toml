@@ -1,0 +1,31 @@
+[package]
+name = "td2-core"
+version.workspace = true
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Offline TD2 archive catalog, search and export library"
+
+[dependencies]
+td2-archive.workspace = true
+td2-image.workspace = true
+td2-bv2.workspace = true
+td2-audio.workspace = true
+td2-model.workspace = true
+td2-animation.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+zeroize = "1.8"
+
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+steamlocate = "2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[dev-dependencies]
+td2-archive = { workspace = true, features = ["synthesis"] }

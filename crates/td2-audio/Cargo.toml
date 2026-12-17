@@ -1,0 +1,17 @@
+[package]
+name = "td2-audio"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Offline Wwise media inspection and lossless PCM export"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+lewton = { version = "0.10.2", default-features = false }
+md-5 = "0.10"
+
+[dev-dependencies]
+claxon = "0.4.3"

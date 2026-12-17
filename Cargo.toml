@@ -1,0 +1,28 @@
+[workspace]
+members = ["crates/td2-archive", "crates/td2-image", "crates/td2-bv2", "crates/td2-audio", "crates/td2-model", "crates/td2-animation", "crates/td2-core", "crates/td2-cli", "crates/td2-gui"]
+default-members = ["crates/td2-cli"]
+resolver = "3"
+
+[workspace.package]
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+
+[workspace.dependencies]
+td2-archive = { path = "crates/td2-archive" }
+td2-image = { path = "crates/td2-image" }
+td2-bv2 = { path = "crates/td2-bv2" }
+td2-audio = { path = "crates/td2-audio" }
+td2-model = { path = "crates/td2-model" }
+td2-animation = { path = "crates/td2-animation" }
+td2-core = { path = "crates/td2-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

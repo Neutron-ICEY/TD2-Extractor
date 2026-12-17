@@ -1,0 +1,11 @@
+[package]
+name = "td2-animation"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Offline Snowdrop animation decoding and joint matching for TD2"
+
+[dependencies]
+thiserror.workspace = true

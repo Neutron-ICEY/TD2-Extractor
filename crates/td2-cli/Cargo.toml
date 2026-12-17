@@ -1,0 +1,23 @@
+[package]
+name = "td2-cli"
+version.workspace = true
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Command-line interface to the TD2 offline catalog"
+
+[[bin]]
+name = "td2-extract"
+path = "src/main.rs"
+
+[dependencies]
+td2-core.workspace = true
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+ctrlc = "3"
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+td2-archive = { workspace = true, features = ["synthesis"] }
+tempfile.workspace = true

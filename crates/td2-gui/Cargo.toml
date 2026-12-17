@@ -1,0 +1,23 @@
+[package]
+name = "td2-gui"
+version.workspace = true
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Desktop browser and exporter for the offline TD2 catalog"
+
+[[bin]]
+name = "td2-gui"
+path = "src/main.rs"
+
+[dependencies]
+td2-core.workspace = true
+eframe = { version = "=0.33.3", default-features = false, features = ["glow", "x11"] }
+
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "=0.15.4", default-features = false }
+
+[dev-dependencies]
+td2-archive = { workspace = true, features = ["synthesis"] }
+tempfile.workspace = true

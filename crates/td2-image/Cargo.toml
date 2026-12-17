@@ -1,0 +1,19 @@
+[package]
+name = "td2-image"
+version.workspace = true
+publish = false
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "CPU-only texture metadata, DDS extraction and raster conversion"
+
+[dependencies]
+bytemuck = "1"
+tiff = { version = "0.11.3", default-features = false }
+dds = { version = "0.2.0", default-features = false }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+image = { version = "0.25.10", default-features = false, features = ["tga"] }
